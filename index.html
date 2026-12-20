@@ -254,26 +254,41 @@ footer p{margin:0}
   </div>
 </div>
 <style>
-#about,#info{max-width:720px;margin:0 auto;padding:40px 20px 80px}
+#info{max-width:720px;margin:0 auto;padding:40px 20px 80px}
+#about{max-width:1100px;margin:0 auto;padding:44px 20px 90px;display:grid;grid-template-columns:repeat(12,1fr);gap:0 12px;align-items:start}
+#about .atext{grid-column:1/-1;margin-bottom:36px}
+#about .atext p{margin:0 0 14px;font-size:15px;line-height:1.6;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+#about .ap{display:block;width:100%;height:auto;background:var(--tile)}
+#about .ap1{grid-column:4/13;margin-bottom:28px}
+#about .ap2{grid-column:1/9;margin-bottom:28px}
+#about .ap3{grid-column:3/13}
+@media(min-width:900px){
+  #about{padding:90px 40px 120px;gap:0 24px}
+  #about .atext{grid-column:1/5;grid-row:1;margin:0}
+  #about .ap1{grid-column:6/9;grid-row:1;margin:0}
+  #about .ap2{grid-column:1/5;grid-row:2;margin-top:120px}
+  #about .ap3{grid-column:6/11;grid-row:2;margin-top:40px}
+}
 #info h1{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:-.05em;margin:0 0 8px}
-#about .alogo{height:40px;width:auto;display:block;margin:0 0 28px}
-#about h2,#info h2{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:-.05em;margin:40px 0 10px}
+#about .alogo{height:22px;width:auto;display:block;margin:0 0 22px}
+#info h2{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:-.05em;margin:40px 0 10px}
 #info h2:first-of-type{margin-top:24px}
-#about p,#info p{margin:0 0 14px;font-size:16px;line-height:1.65}
-#about .lead{font-size:20px;line-height:1.45;margin-bottom:22px}
+#info p{margin:0 0 14px;font-size:16px;line-height:1.65}
 #about blockquote{margin:6px 0 16px;padding:4px 0 4px 18px;border-left:2px solid #111;font-size:18px;font-style:italic}
-#about ol,#info ol{margin:0 0 14px;padding-left:20px;font-size:16px;line-height:1.65}
-#about .bye{margin-top:44px;font-size:18px}
+#info ol{margin:0 0 14px;padding-left:20px;font-size:16px;line-height:1.65}
 .flinks{margin-top:8px}.flinks a{color:inherit}
 </style>
 <section id="about" hidden>
-  <img class="alogo" src="img/logo-miyamoto.png" alt="Miyamoto">
-  <p class="lead">Somos una tienda vintage y de segunda mano enfocada en hacer perdurar las prendas de calidad, dándoles una nueva vida junto a sus próximos dueños.</p>
-  <p>Fundada en febrero de 2022 con el objetivo de ser una alternativa para potenciar tu estilo, frente a la alta demanda de prendas que valgan la pena y que el retail no ofrece.</p>
-  <p>Miyamoto viene de Vagabond, por la fuerte influencia que tiene la cultura japonesa en la tienda.</p>
-  <p>Seleccionamos cada prenda minuciosamente, procurando siempre que sea vintage, de calidad y útil. Mantenemos la estética de la tienda y ofrecemos prendas que aporten a tu estilo, sea cual sea.</p>
-  <p>Las buscamos en ferias, tiendas de segunda mano, con particulares y persiguiendo prendas específicas.</p>
-  <p class="bye">Te deseamos buena fortuna.</p>
+  <div class="atext">
+    <img class="alogo" src="img/logo-miyamoto.png" alt="Miyamoto">
+    <p>Somos una tienda vintage y de segunda mano hecha por aficionados a la ropa. Desde febrero de 2022 buscamos prendas que valgan la pena y que el retail no ofrece.</p>
+    <p>Nos mueven el outdoor, el vintage, el workwear y la cultura japonesa, siempre cuidando cada detalle.</p>
+    <p>Elegimos cada prenda procurando que cumpla con nuestro estándar de calidad, que sea útil en tu día a día y que genuinamente aporte a tu vida. La buscamos en ferias y tiendas de segunda mano, y perseguimos piezas específicas.</p>
+    <p>Te deseamos buena fortuna.</p>
+  </div>
+  <img class="ap ap1" src="img/nosotros-1.jpg" alt="Crewneck Champion Gonzaga" loading="lazy">
+  <img class="ap ap2" src="img/nosotros-2.jpg" alt="Crewnecks vintage Jerzees y Fruit of the Loom" loading="lazy">
+  <img class="ap ap3" src="img/nosotros-3.jpg" alt="Percha de Miyamoto en el pop-up" loading="lazy">
 </section>
 <section id="info" class="page" hidden>
   <h1>Información</h1>
