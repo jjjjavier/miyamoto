@@ -145,14 +145,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .more button{border:1px solid #111;background:transparent;min-height:48px;padding:0 40px;font:700 14px Heros,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.05em;text-transform:uppercase}
 .more button:hover{background:#111;color:#fff}
 .empty{grid-column:1/-1;padding:30px 0 60px;color:var(--mut);max-width:480px;justify-self:center;text-align:center}
-.cnote{max-width:760px;margin:-10px auto 32px;padding:16px 18px;font-size:14px;line-height:1.6;background:#fff;text-align:center}
-.cnote b{display:block;font:700 14px Heros,"Helvetica Neue",Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:-.05em;margin-bottom:6px}
 </style>
 <section id="home">
   <div class="hero"><div class="hbox" id="hero" aria-label="Campaña"></div></div>
   <div class="cat" id="cat">
     <div class="tabs" id="tabs" role="group" aria-label="Categorías"></div>
-    <div class="cnote" id="cnote" hidden><b>Canasto · todo entre $4.000 y $8.000</b>Cada prenda tiene un número. Escríbenos por DM con el número o un pantallazo. Respondemos por orden de llegada y se la lleva el primero que transfiera: sin transferencia no hay reserva. No hacemos descuento por llevar más de una prenda. Envíos por pagar. Disponible hasta el 31/01 o hasta agotar stock.</div>
+    
     <div class="crumbq" id="crumbq" hidden></div>
     <div class="tools">
       <label>Talla <select id="fTalla" aria-label="Filtrar por talla"><option value="">Todas</option></select></label>
@@ -342,7 +340,7 @@ function loadRows(rows){
   for(const r of rows){
     const g=k=>clean(r[ix(k)]);const tienda=g('Tienda');if(!tienda||!g('Prenda'))continue;
     const n=g('Nº'),id=g('ID')||'C'+n,precio=+String(r[ix('Precio')]||'').replace(/\D/g,'')||0;
-    const p={id,num:n,name:(tienda=='Canasto'&&n?n+'. ':'')+g('Prenda'),cat:CAT_ID[id]||CAT[g('Categoría')]||A,brand:g('Marca'),talla:g('Talla'),medidas:g('Medidas'),estado:g('Condición'),precio,fotos:FOTOS[id]||FOTOS['C'+n],drop:g('Drop')};
+    const p={id,num:n,name:g('Prenda'),cat:CAT_ID[id]||CAT[g('Categoría')]||A,brand:g('Marca'),talla:g('Talla'),medidas:g('Medidas'),estado:g('Condición'),precio,fotos:FOTOS[id]||FOTOS['C'+n],drop:g('Drop')};
     (tienda=='Canasto'?C:M).push(p);
   }
 }
@@ -441,8 +439,7 @@ function drawGrid(){
   const lab=filt.t==='all'?'':filt.v;
   $('crumbq').hidden=!(q||filt.t==='g'||filt.t==='c');
   $('crumbq').innerHTML=q?`Resultados para "${esc(q)}" (${l.length}) <button id="cq">Borrar</button>`:(filt.t==='g'||filt.t==='c')?`${esc(lab)} (${l.length}) <button id="cq">Ver todo</button>`:'';
-  $('cnote').hidden=cur!=='canasto';
-  drawTabs();
+    drawTabs();
   $('grid').innerHTML=l.length?l.slice(0,shown).map(card).join(''):`<div class="empty">${q?'No encontramos prendas de esa marca. Prueba con otra.':`Todavía no hay prendas aquí. Síguenos en Instagram para enterarte del próximo drop.`}</div>`;
   $('more').hidden=l.length<=shown;
 }
