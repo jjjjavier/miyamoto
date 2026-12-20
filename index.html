@@ -355,7 +355,7 @@ let cur='miyamoto',filt={t:'all'},q='',list=[],dTab='miyamoto',shown=12,talla=''
 /* menú lateral */
 function drawList(){
   const it=stores.miyamoto.items;
-  let h='<a class="dall" href="#miyamoto" data-s="miyamoto" data-f="all">Ver todo</a>'+(lastDrop?'<a class="dall" href="#miyamoto" data-s="miyamoto" data-f="new">Nuevo</a>':'')+'<div class="dsec">Categorías</div>';
+  let h='';
   for(const g of GROUPS)if(it.some(p=>p.cat===g))h+=`<a class="dall" href="#miyamoto" data-s="miyamoto" data-f="g" data-v="${esc(g)}">${esc(g)}</a>`;
   h+=`<a class="dall" href="#canasto" data-s="canasto" data-f="all">Ofertas</a><div class="dsec"></div><a class="dall" href="#nosotros" data-page="1">Nosotros</a><a class="dall" href="#info" data-page="1">Información</a>`;
   $('dlist').innerHTML=h;
