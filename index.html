@@ -303,7 +303,9 @@ footer p{margin:0}
 /* datos: hoja WEB de la planilla STOCK MIYAMOTO. Si SHEET_CSV queda vacío, se usa data.csv (copia guardada en el repo). */
 const SHEET_CSV='';
 const M=[],C=[];
-const CAT={'Polera':'Poleras','Camisa':'Camisas','Camiseta fútbol':'Camisetas de fútbol','Pantalón':'Pantalones','Jeans':'Jeans','Short':'Shorts','Chaqueta':'Chaquetas','Parka':'Parkas','Softshell':'Softshell','Cortavientos':'Cortavientos','Chaleco':'Chalecos','Polar':'Polares','Hoodie':'Hoodies','Polerón':'Polerones','Crewneck':'Crewnecks','Sweater':'Sweaters','Zapatillas':'Zapatillas','Zapatos':'Zapatos','Botas':'Botas','Jockey':'Jockeys','Gorro':'Gorros','Bandana':'Bandanas','Bufanda':'Bufandas','Bolso':'Bolsos','Cinturón':'Cinturones','Banano':'Bananos'};
+const CAT={'Polera':'Poleras','Camisa':'Camisas','Camiseta fútbol':'Camisetas de fútbol','Pantalón':'Pantalones','Jeans':'Jeans','Short':'Shorts','Chaqueta':'Chaquetas','Parka':'Outdoor','Softshell':'Outdoor','Cortavientos':'Outdoor','Impermeable':'Outdoor','Chaleco':'Polerones','Polar':'Polar','Hoodie':'Polerones','Polerón':'Polerones','Crewneck':'Polerones','Sweater':'Polerones','Zapatillas':'Zapatillas','Zapatos':'Zapatos','Botas':'Botas','Jockey':'Jockeys','Gorro':'Gorros','Bandana':'Bandanas','Bufanda':'Bufandas','Bolso':'Bolsos','Cinturón':'Cinturones','Banano':'Bananos'};
+/* prendas que en la planilla tienen una categoría que no calza con su sección en la web */
+const CAT_ID={M100:'Outdoor',M102:'Outdoor',M114:'Outdoor',M150:'Polar',C1:'Chaquetas'};
 /* fotos por ID (o C+número para prendas de Canasto sin ID) */
 const FOTOS={
   C1:['img/c/chaleco-1.webp','img/c/chaleco-2.webp','img/c/chaleco-3.webp'],
@@ -324,7 +326,7 @@ function loadRows(rows){
   for(const r of rows){
     const g=k=>clean(r[ix(k)]);const tienda=g('Tienda');if(!tienda||!g('Prenda'))continue;
     const n=g('Nº'),id=g('ID')||'C'+n,precio=+String(r[ix('Precio')]||'').replace(/\D/g,'')||0;
-    const p={id,num:n,name:(tienda=='Canasto'&&n?n+'. ':'')+g('Prenda'),cat:CAT[g('Categoría')]||g('Categoría')||'Otros',brand:g('Marca'),talla:g('Talla'),medidas:g('Medidas'),estado:g('Condición'),precio,fotos:FOTOS[id]||FOTOS['C'+n],drop:g('Drop')};
+    const p={id,num:n,name:(tienda=='Canasto'&&n?n+'. ':'')+g('Prenda'),cat:CAT_ID[id]||CAT[g('Categoría')]||g('Categoría')||'Otros',brand:g('Marca'),talla:g('Talla'),medidas:g('Medidas'),estado:g('Condición'),precio,fotos:FOTOS[id]||FOTOS['C'+n],drop:g('Drop')};
     (tienda=='Canasto'?C:M).push(p);
   }
 }
@@ -340,7 +342,7 @@ const stores={
 };
 const GROUPS=['Exterior','Superior','Inferior','Calzado','Accesorios'];
 const GMAP={
-  Exterior:['Chaquetas','Parkas','Softshell','Cortavientos','Chalecos','Polares','Hoodies','Polerones','Crewnecks','Sweaters'],
+  Exterior:['Polerones','Chaquetas','Outdoor','Polar'],
   Superior:['Poleras','Camisas','Camisetas de fútbol'],
   Inferior:['Pantalones','Jeans','Shorts','Faldas'],
   Calzado:['Calzado','Zapatillas','Zapatos','Botas','Chalas'],
@@ -360,7 +362,7 @@ function drawList(){
   const it=stores.miyamoto.items;
   let h='<a class="dall" href="#miyamoto" data-s="miyamoto" data-f="all">Ver todo</a>';
   for(const g of GROUPS){
-    const cats=[...new Set(it.filter(p=>grp(p.cat)===g).map(p=>p.cat))];
+    const cats=[...new Set(it.filter(p=>grp(p.cat)===g).map(p=>p.cat))].sort((a,b)=>GMAP[g].indexOf(a)-GMAP[g].indexOf(b));
     if(!cats.length)continue;
     h+=`<div class="dacc"><button aria-expanded="false">${esc(g)}</button><div class="dsub" hidden>
       <a href="#miyamoto" data-s="miyamoto" data-f="g" data-v="${esc(g)}">Ver todo ${esc(g.toLowerCase())}</a>
