@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Miyamoto tienda</title>
-<meta name="claude:search" content="Catálogo de compra de Miyamoto, tienda de ropa vintage y segunda mano. Portada sobre fondo gris claro: banner de campaña que avanza solo y, debajo, todo el catálogo con pestañas de categoría (Todo, Polerones, Chaquetas, Poleras, Pantalones, Calzado y accesorios, Ofertas), filtro de talla, orden y grilla de fotos cuadradas con botón para cargar más. Cada prenda abre su ficha con fotos, medidas y pasos para escribir por Instagram. Estética minimalista de tienda de moda, blanca y negra.">
+<meta name="claude:search" content="Catálogo de compra de Miyamoto, tienda de ropa vintage y segunda mano. Portada sobre fondo gris claro: banner de campaña que avanza solo y, debajo, todo el catálogo con pestañas de categoría (Ver todo, Nuevo, Ofertas; las categorías están en el menú), filtro de talla, orden y grilla de fotos cuadradas con botón para cargar más. Cada prenda abre su ficha con fotos, medidas y pasos para escribir por Instagram. Estética minimalista de tienda de moda, blanca y negra.">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noai,noimageai">
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -355,7 +355,7 @@ let cur='miyamoto',filt={t:'all'},q='',list=[],dTab='miyamoto',shown=12,talla=''
 /* menú lateral */
 function drawList(){
   const it=stores.miyamoto.items;
-  let h='<a class="dall" href="#miyamoto" data-s="miyamoto" data-f="all">Ver todo</a>';
+  let h='<a class="dall" href="#miyamoto" data-s="miyamoto" data-f="all">Ver todo</a>'+(lastDrop?'<a class="dall" href="#miyamoto" data-s="miyamoto" data-f="new">Nuevo</a>':'')+'<div class="dsec">Categorías</div>';
   for(const g of GROUPS)if(it.some(p=>p.cat===g))h+=`<a class="dall" href="#miyamoto" data-s="miyamoto" data-f="g" data-v="${esc(g)}">${esc(g)}</a>`;
   h+=`<a class="dall" href="#canasto" data-s="canasto" data-f="all">Ofertas</a><div class="dsec"></div><a class="dall" href="#nosotros" data-page="1">Nosotros</a><a class="dall" href="#info" data-page="1">Información</a>`;
   $('dlist').innerHTML=h;
@@ -394,14 +394,19 @@ const SIZES=['XXS','XS','S','M','L','XL','XXL','XXXL'];
 const bucket=t=>{const u=String(t||'').toUpperCase().trim();let m=u.match(/^(XXXL|XXL|XL|XXS|XS|S|M|L)\b/);if(m)return m[1];m=u.match(/^(\d{2})(\s*X\s*\d{2})?\b/);return m?m[1]:''};
 const sizeKey=t=>{const u=t.toUpperCase().split(/[\s/]/)[0];const i=SIZES.indexOf(u);return i>=0?[0,i,t]:(/^\d/.test(u)?[1,parseFloat(u),t]:[2,0,t])};
 const cmpSize=(a,b)=>{const x=sizeKey(a),y=sizeKey(b);return x[0]-y[0]||x[1]-y[1]||x[2].localeCompare(y[2])};
+/* "Nuevo" = el drop más reciente que haya en la planilla (columna Drop) */
+const MES=['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
+let lastDrop='';
+function setLastDrop(){const ds=[...new Set(M.map(p=>p.drop.toUpperCase()).filter(d=>MES.includes(d)))];
+  /* el año del drop no viene en la planilla: se asume que el mes más cercano hacia atrás desde hoy es el último */
+  const now=new Date().getMonth();ds.sort((a,b)=>((now-MES.indexOf(a)+12)%12)-((now-MES.indexOf(b)+12)%12));lastDrop=ds[0]||''}
 function drawTabs(){
-  const it=stores.miyamoto.items;
-  const t=[['Todo','miyamoto',null],...GROUPS.filter(g=>it.some(p=>grp(p.cat)===g)).map(g=>[g,'miyamoto',g]),['Ofertas','canasto',null]];
-  $('tabs').innerHTML=t.map(([l,k,g])=>{const on=cur===k&&(k==='canasto'||(g?filt.t==='g'&&filt.v===g:filt.t==='all'));return `<button data-k="${k}" data-g="${g||''}" aria-pressed="${on}">${esc(l)}</button>`}).join('');
+  const t=[['Ver todo','miyamoto','all'],...(lastDrop?[['Nuevo','miyamoto','new']]:[]),['Ofertas','canasto','all']];
+  $('tabs').innerHTML=t.map(([l,k,f])=>`<button data-k="${k}" data-f="${f}" aria-pressed="${cur===k&&filt.t===f}">${esc(l)}</button>`).join('');
 }
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.g?{t:'g',v:b.dataset.g}:{t:'all'};go(b.dataset.k,true)});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt={t:b.dataset.f};go(b.dataset.k,true)});
 function base(){
-  const s=stores[cur];let l=s.items.filter(p=>filt.t==='all'||(filt.t==='g'?grp(p.cat)===filt.v:p.cat===filt.v));
+  const s=stores[cur];let l=s.items.filter(p=>filt.t==='all'||(filt.t==='new'?p.drop.toUpperCase()===lastDrop:filt.t==='g'?grp(p.cat)===filt.v:p.cat===filt.v));
   if(q){const n=norm(q);l=l.filter(p=>norm(p.brand+' '+p.name).includes(n))}
   return l;
 }
@@ -419,8 +424,8 @@ function drawGrid(){
   else if(sort==='new')l=[...l].reverse();
   list=l;
   const lab=filt.t==='all'?'':filt.v;
-  $('crumbq').hidden=!(q||filt.t==='c');
-  $('crumbq').innerHTML=q?`Resultados para "${esc(q)}" (${l.length}) <button id="cq">Borrar</button>`:filt.t==='c'?`${esc(lab)} (${l.length}) <button id="cq">Ver todo</button>`:'';
+  $('crumbq').hidden=!(q||filt.t==='g'||filt.t==='c');
+  $('crumbq').innerHTML=q?`Resultados para "${esc(q)}" (${l.length}) <button id="cq">Borrar</button>`:(filt.t==='g'||filt.t==='c')?`${esc(lab)} (${l.length}) <button id="cq">Ver todo</button>`:'';
   $('cnote').hidden=cur!=='canasto';
   drawTabs();
   $('grid').innerHTML=l.length?l.slice(0,shown).map(card).join(''):`<div class="empty">${q?'No encontramos prendas de esa marca. Prueba con otra.':`Todavía no hay prendas aquí. Síguenos en Instagram para enterarte del próximo drop.`}</div>`;
@@ -527,7 +532,7 @@ $('hero').addEventListener('click',e=>{const b=e.target.closest('button');if(b){
 play();
 
 addEventListener('hashchange',route);
-loadData().then(route);
+loadData().then(()=>{setLastDrop();route()});
 }
 </script>
 </body>
