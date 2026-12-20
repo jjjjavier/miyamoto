@@ -245,65 +245,39 @@ footer{border-top:1px solid var(--line);padding:24px 16px 40px;font-size:13px;co
 
 <script>
 {
-const M=[
-['M200','Camisa cuadros verde y azul','Camisas','Por confirmar','L','A64cm x L72cm','9/10',15000,['img/camisa-1.jpg','img/camisa-2.jpg','img/camisa-3.jpg'],{texto:'Camisa liviana a cuadros en verde, azul y blanco, con tela de textura arrugada que no necesita plancha. Corte amplio y caída suelta, ideal para usar abierta sobre una polera o cerrada en días de calor.',puntos:['Tela liviana con textura seersucker','Cuadros verde, azul y blanco','Cuello clásico y botones negros','Corte amplio','Sin manchas ni roturas']}],
-['M154','Camiseta Colo-Colo roja','Camisetas de fútbol','ADIDAS','XL','A59cm x L79cm','10/10',25000],
-['M156','Camiseta Japón azul','Camisetas de fútbol','ADIDAS','XL','A61cm x L78cm','10/10',25000],
-['M155','Camiseta Costa de Marfil naranja','Camisetas de fútbol','PUMA','XL','A66cm x L78cm','10/10',25000],
-['M110','Snapback Army OG-106','Jockeys','ARMY OG-106','Ajustable','','',10000],
-['M054','Pantalón Ripstop Berne','Pantalones','BERNE','35x34','A46cm x L110cm','',12000],
-['M165','Pantalón Carhartt gris','Pantalones','CARHARTT','35x32','A48cm x L106cm','10/10',20000],
-['M098','Dickies Carpenter Pants','Pantalones','DICKIES','38x32 US','A50cm x L110cm','',10000],
-['M140','Dickies Double Knee','Pantalones','DICKIES','32x32','A42cm x L108cm','',25000],
-['M138','Pantalón Kühl trekking','Pantalones','KÜHL','40','A40cm x L102cm','',15000],
-['M072','Jeans L.L. Bean forrados','Jeans','L.L. BEAN','36x32 US','A46cm x L104cm','',15000],
-['M161',"Levi's 505 negros",'Jeans',"LEVI'S",'36x32','A48cm x L112cm','10/10',18000],
-['M133','Polera New York Fruit of the Loom','Poleras','FRUIT OF THE LOOM','L','A55cm x L70cm','',10000],
-['M039','Polera Kith NY','Poleras','KITH','XL','A64cm x L80cm','10/10',15000],
-['M130','Polera Oakley','Poleras','OAKLEY','M','A55cm x L70cm','',15000],
-['M134','Polera Oneita Blazers 1992','Poleras','ONEITA','XL','A55cm x L75cm','',18000],
-['M040','Polera Stüssy','Poleras','STÜSSY','L','A60cm x L78cm','10/10',15000],
-['M158','Polera Super Mario','Poleras','SUPER MARIO','XL','A62cm x L78cm','10/10',10000],
-['M034','Polera Thrasher x HUF','Poleras','THRASHER X HUF','XL','','10/10',15000],
-['M157','Polera XLARGE x HIGH Company','Poleras','XLARGE X HIGH COMPANY','L','A58cm x L75cm','10/10',15000],
-['M151','Hoodie Carhartt WIP gris con cierre','Hoodies','CARHARTT WIP','XL','A60cm x L70cm','10/10',30000],
-['M092','Kids See Ghosts Hoodie','Hoodies','GILDAN HEAVY BLEND','M','A66cm x L66cm','',20000],
-['M060','Polerón Uniqlo','Polerones','UNIQLO','L WMNS','A55cm x L69cm','',12000],
-['M121','Crewneck Champion Reverse Weave Gonzaga','Crewnecks','CHAMPION','S','A52cm x L64cm','',15000],
-['M124','Crewneck Jerzees negro','Crewnecks','JERZEES','L','A55cm x L68cm','',10000],
-['M125','Crewneck Jerzees verde','Crewnecks','JERZEES','XL','A60cm x L65cm','',10000],
-['M118','Polar Montbell 2da capa','Polares','MONTBELL','XL','A56cm x L68cm','',20000],
-['M152','Chaleco Lacoste negro','Chalecos','LACOSTE','XXL (FR 7)','A62cm x L73cm','10/10',20000],
-['M114','Puffer Vest Patagonia verde','Chalecos','PATAGONIA','L mujer','A50cm x L58cm','',25000],
-['M150','Vest polar Patagonia negro','Chalecos','PATAGONIA','XL','A60cm x L76cm','10/10',25000],
-['M001','Columbia Omnishield','Cortavientos','COLUMBIA','XXL MEN','A71cm x L80cm','',25000],
-['M023','Cortavientos Nike','Cortavientos','NIKE','L','A72cm x L68cm','10/10',25000],
-['M100','Columbia Interchange Jacket','Chaquetas','COLUMBIA',"XL Women's",'A60cm x L78cm','',20000],
-['M102','Helly Hansen Vintage Jacket','Chaquetas','HELLY HANSEN','','A60cm x L72cm','',18000],
-['M048','Bomber Vintage Satín','Chaquetas','WESTARK USA','XL','A68cm x L71cm','',15000],
-['M003','Parka Old Navy','Parkas','OLD NAVY','XL MEN','A60cm x L70cm','',18000],
-['M052','Softshell The North Face','Softshell','THE NORTH FACE','L','A60cm x L68cm','10/10',15000],
-['M144','Short Polo Ralph Lauren','Shorts','POLO RALPH LAUREN','38','A38cm x L35cm','',20000],
-['M141','Zapatillas Puma Suede','Zapatillas','PUMA','','','Nuevas',40000]
-].map(([id,name,cat,brand,talla,medidas,estado,precio,fotos,desc])=>({id,name,cat,brand,talla,medidas,estado,precio,fotos,desc}));
-const C=[
-['C01','1. Chaleco negro militar','Chalecos','','M','','',6000,['img/c/chaleco-1.webp','img/c/chaleco-2.webp','img/c/chaleco-3.webp']],
-['C02a','2. Gorro Zara café','Gorros','ZARA','Estándar','','',4000,['img/c/gorro-cafe-1.webp','img/c/gorro-cafe-2.webp']],
-['C02b','2. Gorro Zara beige','Gorros','ZARA','Estándar','','',4000,['img/c/gorro-beige-1.webp']],
-['C03','3. Chaqueta cuerina H&M','Chaquetas','H&M','L','A61cm x L71cm','',8000],
-['C04','4. Camisa Zara','Camisas','ZARA','L','A70cm x L75cm','',6000],
-['C05','5. Camisa Zara','Camisas','ZARA','L','','',6000],
-['C06',"6. Jockey Levi's",'Jockeys',"LEVI'S",'Ajustable','','',6000],
-['C07','7. Jockey Liqui Moly','Jockeys','LIQUI MOLY','Ajustable','','',5000],
-['C08','8. Jockey Pegaso (Mobil)','Jockeys','MOBIL','Ajustable','','',5000],
-['C09','9. Jockey Continental','Jockeys','CONTINENTAL','Ajustable','','',5000],
-['C11','11. Carhartt Pocket Tee','Poleras','CARHARTT','XL','A66cm x L80cm','',4000,['img/c/carhartt-1.webp','img/c/carhartt-2.webp','img/c/carhartt-3.webp','img/c/carhartt-4.webp']],
-['C12','12. Champion celeste vintage','Poleras','CHAMPION','M','A52cm x L76cm','',4000,['img/c/champion-1.webp','img/c/champion-2.webp','img/c/champion-3.webp','img/c/champion-4.webp','img/c/champion-5.webp']],
-['C13','13. Boot','Poleras','','S','A48cm x L65cm','',4000,['img/c/boot-1.webp','img/c/boot-2.webp','img/c/boot-3.webp']],
-['C14','14. Uniqlo celeste','Poleras','UNIQLO','M','A60cm x L76cm','',5000,['img/c/uniqlo-1.webp','img/c/uniqlo-2.webp','img/c/uniqlo-3.webp','img/c/uniqlo-4.webp']],
-['C15','15. Sweater Chaps','Sweaters','CHAPS','XL WMNS','A54cm x L62cm','',4000,['img/c/sweater-1.webp','img/c/sweater-2.webp','img/c/sweater-3.webp','img/c/sweater-4.webp']],
-['C16','16. OG GATS','Calzado','OG GATS','44 EUR','','',8000,['img/c/gats-1.webp','img/c/gats-2.webp','img/c/gats-3.webp','img/c/gats-4.webp']]
-].map(([id,name,cat,brand,talla,medidas,estado,precio,fotos])=>({id,name,cat,brand,talla,medidas,estado,precio,fotos}));
+/* datos: hoja WEB de la planilla STOCK MIYAMOTO. Si SHEET_CSV queda vacío, se usa data.csv (copia guardada en el repo). */
+const SHEET_CSV='';
+const M=[],C=[];
+const CAT={'Polera':'Poleras','Camisa':'Camisas','Camiseta fútbol':'Camisetas de fútbol','Pantalón':'Pantalones','Jeans':'Jeans','Short':'Shorts','Chaqueta':'Chaquetas','Parka':'Parkas','Softshell':'Softshell','Cortavientos':'Cortavientos','Chaleco':'Chalecos','Polar':'Polares','Hoodie':'Hoodies','Polerón':'Polerones','Crewneck':'Crewnecks','Sweater':'Sweaters','Zapatillas':'Zapatillas','Zapatos':'Zapatos','Botas':'Botas','Jockey':'Jockeys','Gorro':'Gorros','Bandana':'Bandanas','Bufanda':'Bufandas','Bolso':'Bolsos','Cinturón':'Cinturones','Banano':'Bananos'};
+/* fotos por ID (o C+número para prendas de Canasto sin ID) */
+const FOTOS={
+  C1:['img/c/chaleco-1.webp','img/c/chaleco-2.webp','img/c/chaleco-3.webp'],
+  M045:['img/c/gorro-cafe-1.webp','img/c/gorro-cafe-2.webp'],
+  M046:['img/c/gorro-beige-1.webp'],
+  M037:['img/camisa-1.jpg','img/camisa-2.jpg','img/camisa-3.jpg'],
+  M106:['img/c/carhartt-1.webp','img/c/carhartt-2.webp','img/c/carhartt-3.webp','img/c/carhartt-4.webp'],
+  M031:['img/c/champion-1.webp','img/c/champion-2.webp','img/c/champion-3.webp','img/c/champion-4.webp','img/c/champion-5.webp'],
+  M027:['img/c/boot-1.webp','img/c/boot-2.webp','img/c/boot-3.webp'],
+  M030:['img/c/uniqlo-1.webp','img/c/uniqlo-2.webp','img/c/uniqlo-3.webp','img/c/uniqlo-4.webp'],
+  M005:['img/c/sweater-1.webp','img/c/sweater-2.webp','img/c/sweater-3.webp','img/c/sweater-4.webp'],
+  M142:['img/c/gats-1.webp','img/c/gats-2.webp','img/c/gats-3.webp','img/c/gats-4.webp']
+};
+function parseCSV(t){const out=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);out.push(row);row=[];f=''}else f+=c}if(f||row.length){row.push(f);out.push(row)}return out}
+const clean=v=>{v=String(v||'').trim();return /^(—|-|revisar|\d{5})$/i.test(v)?'':v};
+function loadRows(rows){
+  const h=rows.shift().map(x=>x.trim());const ix=k=>h.indexOf(k);
+  for(const r of rows){
+    const g=k=>clean(r[ix(k)]);const tienda=g('Tienda');if(!tienda||!g('Prenda'))continue;
+    const n=g('Nº'),id=g('ID')||'C'+n,precio=+String(r[ix('Precio')]||'').replace(/\D/g,'')||0;
+    const p={id,num:n,name:(tienda=='Canasto'&&n?n+'. ':'')+g('Prenda'),cat:CAT[g('Categoría')]||g('Categoría')||'Otros',brand:g('Marca'),talla:g('Talla'),medidas:g('Medidas'),estado:g('Condición'),precio,fotos:FOTOS[id]||FOTOS['C'+n],drop:g('Drop')};
+    (tienda=='Canasto'?C:M).push(p);
+  }
+}
+async function loadData(){
+  for(const u of [SHEET_CSV,'data.csv'].filter(Boolean)){
+    try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;const rows=parseCSV(await r.text());if(rows.length>1){loadRows(rows);return}}catch(_){}
+  }
+}
 
 const stores={
   miyamoto:{logo:'img/logo-miyamoto.png',name:'Miyamoto',ig:'miyamotostg',items:M},
@@ -397,7 +371,7 @@ function showProd(k,p){
     <div class="brand" style="margin-top:14px">${esc(p.brand)}</div>
     <h2 style="font-size:20px;margin:2px 0 4px">${esc(p.name)}</h2>
     <div style="margin-bottom:10px">${clp(p.precio)}</div>
-    <details class="acc" open><summary>Detalles de la prenda</summary><div class="body">${d?.texto?`<p>${esc(d.texto)}</p>`:''}<ul>${pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${p.id==='M200'?'<p class="hint">Descripción de ejemplo.</p>':''}</div></details>
+    <details class="acc" open><summary>Detalles de la prenda</summary><div class="body">${d?.texto?`<p>${esc(d.texto)}</p>`:''}<ul>${pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details>
     <details class="acc"><summary>Medidas</summary><div class="body">${mt.length?`<table class="mtab">${mt.map(([a,b])=>`<tr><td>${a}</td><td>${esc(b)}</td></tr>`).join('')}</table>`:'<p>Pregúntanos por las medidas por DM.</p>'}<p class="hint">Medidas tomadas con la prenda estirada sobre una superficie plana. Compáralas con una prenda tuya que te quede bien.</p></div></details>
     <details class="acc"><summary>Envíos y retiro</summary><div class="body"><p>Envíos por Blue Express por pagar a todo Chile, o retiro a coordinar en Santiago.</p></div></details>
   </div>`;
@@ -461,7 +435,7 @@ $('grid').addEventListener('scroll',e=>{
 /* destacados */
 const KW=[['vintage',10],['90s',6],['1992',6],['made in',5],['patagonia',4],['carhartt',3],["levi",3],['ralph lauren',3],['helly hansen',3],['kids see ghosts',3],['oneita',3]];
 const score=p=>{const n=norm(p.name+' '+p.brand);return KW.reduce((a,[k,w])=>a+(n.includes(k)?w:0),0)+(p.fotos?.length?1:0)};
-$('featGrid').innerHTML=[...M].filter(p=>p.id!=='M200').sort((a,b)=>score(b)-score(a)).slice(0,6).map(card).join('');
+function drawFeat(){$('featGrid').innerHTML=[...M].sort((a,b)=>score(b)-score(a)).slice(0,6).map(card).join('')}
 
 /* campaña */
 const camp=[['campana-2.jpg','50% 30%'],['campana-4.jpg','50% 35%'],['campana-1.jpg','66% 50%'],['campana-6.jpg','50% 30%'],['campana-7.jpg','50% 30%'],['campana-3.jpg','62% 50%'],['campana-5.jpg','50% 40%'],['campana-8.jpg','50% 40%']];
@@ -473,7 +447,7 @@ $('hero').addEventListener('click',e=>{const b=e.target.closest('button');if(b){
 play();
 
 addEventListener('hashchange',route);
-route();
+loadData().then(()=>{drawFeat();route()});
 }
 </script>
 </body>
