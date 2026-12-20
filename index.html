@@ -390,6 +390,8 @@ function card(p){
     <h3>${esc(p.name)}</h3><div class="price">${clp(p.precio)}</div>${meta?`<div class="meta">${meta}.</div>`:''}</div></a>`;
 }
 const SIZES=['XXS','XS','S','M','L','XL','XXL','XXXL'];
+/* talla simplificada para el filtro: letras sin "mujer/men/FR", y pantalones por cintura (32x32 -> 32). La talla completa sigue en la ficha. */
+const bucket=t=>{const u=String(t||'').toUpperCase().trim();let m=u.match(/^(XXXL|XXL|XL|XXS|XS|S|M|L)\b/);if(m)return m[1];m=u.match(/^(\d{2})(\s*X\s*\d{2})?\b/);return m?m[1]:''};
 const sizeKey=t=>{const u=t.toUpperCase().split(/[\s/]/)[0];const i=SIZES.indexOf(u);return i>=0?[0,i,t]:(/^\d/.test(u)?[1,parseFloat(u),t]:[2,0,t])};
 const cmpSize=(a,b)=>{const x=sizeKey(a),y=sizeKey(b);return x[0]-y[0]||x[1]-y[1]||x[2].localeCompare(y[2])};
 function drawTabs(){
@@ -405,10 +407,12 @@ function base(){
 }
 function drawGrid(){
   const s=stores[cur];let l=base();
-  const sizes=[...new Set(l.map(p=>p.talla).filter(Boolean))].sort(cmpSize);
-  if(talla&&!sizes.includes(talla))talla='';
-  $('fTalla').innerHTML='<option value="">Todas</option>'+sizes.map(z=>`<option${z===talla?' selected':''}>${esc(z)}</option>`).join('');
-  if(talla)l=l.filter(p=>p.talla===talla);
+  const bs=[...new Set(l.map(p=>bucket(p.talla)).filter(Boolean))];
+  const let_=SIZES.filter(z=>bs.includes(z)),num=bs.filter(z=>/^\d/.test(z)).sort((a,b)=>a-b);
+  if(talla&&!bs.includes(talla))talla='';
+  const opt=z=>`<option value="${z}"${z===talla?' selected':''}>${z}</option>`;
+  $('fTalla').innerHTML='<option value="">Todas</option>'+(let_.length&&num.length?`<optgroup label="Ropa">${let_.map(opt).join('')}</optgroup><optgroup label="Pantalones (cintura)">${num.map(opt).join('')}</optgroup>`:let_.concat(num).map(opt).join(''));
+  if(talla)l=l.filter(p=>bucket(p.talla)===talla);
   if(sort==='dest')l=[...l].sort(cur==='canasto'?(a,b)=>(+a.num||99)-(+b.num||99):(a,b)=>score(b)-score(a));
   else if(sort==='asc')l=[...l].sort((a,b)=>a.precio-b.precio);
   else if(sort==='desc')l=[...l].sort((a,b)=>b.precio-a.precio);
