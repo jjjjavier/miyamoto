@@ -242,13 +242,15 @@ footer{border-top:1px solid var(--line);padding:24px 16px 40px;font-size:13px;co
   </div>
 </div>
 <style>
-#about{max-width:720px;margin:0 auto;padding:40px 20px 80px}
+#about,#info{max-width:720px;margin:0 auto;padding:40px 20px 80px}
+#info h1{font-size:13px;text-transform:uppercase;letter-spacing:.14em;margin:0 0 8px}
 #about .alogo{height:40px;width:auto;display:block;margin:0 0 28px}
-#about h2{font-size:13px;text-transform:uppercase;letter-spacing:.14em;margin:40px 0 10px}
-#about p{margin:0 0 14px;font-size:16px;line-height:1.65}
+#about h2,#info h2{font-size:13px;text-transform:uppercase;letter-spacing:.14em;margin:40px 0 10px}
+#info h2:first-of-type{margin-top:24px}
+#about p,#info p{margin:0 0 14px;font-size:16px;line-height:1.65}
 #about .lead{font-size:20px;line-height:1.45;margin-bottom:22px}
 #about blockquote{margin:6px 0 16px;padding:4px 0 4px 18px;border-left:2px solid #111;font-size:18px;font-style:italic}
-#about ol{margin:0 0 14px;padding-left:20px;font-size:16px;line-height:1.65}
+#about ol,#info ol{margin:0 0 14px;padding-left:20px;font-size:16px;line-height:1.65}
 #about .bye{margin-top:44px;font-size:18px}
 .flinks{margin-top:8px}.flinks a{color:inherit}
 </style>
@@ -259,6 +261,10 @@ footer{border-top:1px solid var(--line);padding:24px 16px 40px;font-size:13px;co
   <p>Miyamoto viene de Vagabond, por la fuerte influencia que tiene la cultura japonesa en la tienda.</p>
   <p>Seleccionamos cada prenda minuciosamente, procurando siempre que sea vintage, de calidad y útil. Mantenemos la estética de la tienda y ofrecemos prendas que aporten a tu estilo, sea cual sea.</p>
   <p>Las buscamos en ferias, tiendas de segunda mano, con particulares y persiguiendo prendas específicas.</p>
+  <p class="bye">Te deseamos buena fortuna.</p>
+</section>
+<section id="info" class="page" hidden>
+  <h1>Información</h1>
   <h2>Cómo comprar</h2>
   <ol>
     <li>Elige tu prenda y aprieta <b>La quiero</b>.</li>
@@ -268,9 +274,8 @@ footer{border-top:1px solid var(--line);padding:24px 16px 40px;font-size:13px;co
   </ol>
   <h2>Cambios y devoluciones</h2>
   <p>Aceptamos cambios y devoluciones solo cuando se comprueba que pediste toda la información de la prenda y la que te dimos estaba incorrecta.</p>
-  <p class="bye">Te deseamos buena fortuna.</p>
 </section>
-<footer>Compras y dudas por DM en Instagram. Pago por transferencia. Envíos por Blue Express por pagar o entrega en metro entre Santa Lucía y Parque Bustamante.<div class="flinks"><a href="#nosotros">Nosotros</a> · <a href="https://instagram.com/miyamotostg" target="_blank" rel="noopener noreferrer">@miyamotostg</a></div></footer>
+<footer>Compras y dudas por DM en Instagram. Pago por transferencia. Envíos por Blue Express por pagar o entrega en metro entre Santa Lucía y Parque Bustamante.<div class="flinks"><a href="#nosotros">Nosotros</a> · <a href="#info">Información</a> · <a href="https://instagram.com/miyamotostg" target="_blank" rel="noopener noreferrer">@miyamotostg</a></div></footer>
 
 <script>
 {
@@ -340,7 +345,7 @@ function drawList(){
       <a href="#miyamoto" data-s="miyamoto" data-f="g" data-v="${esc(g)}">Ver todo ${esc(g.toLowerCase())}</a>
       ${cats.map(c=>`<a href="#miyamoto" data-s="miyamoto" data-f="c" data-v="${esc(c)}">${esc(c)}</a>`).join('')}</div></div>`;
   }
-  h+=`<div class="dacc"><button aria-expanded="false">Ofertas</button><div class="dsub" hidden><a href="#canasto" data-s="canasto" data-f="all">Canasto</a></div></div><a class="dall" href="#nosotros" data-page="1">Nosotros</a>`;
+  h+=`<div class="dacc"><button aria-expanded="false">Ofertas</button><div class="dsub" hidden><a href="#canasto" data-s="canasto" data-f="all">Canasto</a></div></div><a class="dall" href="#nosotros" data-page="1">Nosotros</a><a class="dall" href="#info" data-page="1">Información</a>`;
   $('dlist').innerHTML=h;
 }
 function openD(){drawList();$('drawer').classList.add('open');$('dOv').classList.add('open');$('drawer').setAttribute('aria-hidden','false');$('menuBtn').setAttribute('aria-expanded','true');document.body.style.overflow='hidden';$('dClose').focus()}
@@ -425,8 +430,8 @@ let lastHash='';
 function route(){
   const k=location.hash.slice(1);
   fromShop=!!stores[lastHash.slice(1)];lastHash=location.hash;
-  $('prod').hidden=true;$('pbar').hidden=true;$('about').hidden=true;
-  if(k==='nosotros'){cur=null;document.body.classList.remove('home');$('home').hidden=true;$('shop').hidden=true;$('about').hidden=false;$('brandImg').src='img/logo-miyamoto.png';scrollTo(0,0);return}
+  $('prod').hidden=true;$('pbar').hidden=true;$('about').hidden=true;$('info').hidden=true;
+  if(k==='nosotros'||k==='info'){cur=null;document.body.classList.remove('home');$('home').hidden=true;$('shop').hidden=true;$(k==='info'?'info':'about').hidden=false;$('brandImg').src='img/logo-miyamoto.png';scrollTo(0,0);return}
   if(k.startsWith('p-')){const r=find(k.slice(2));if(r){showProd(...r);return}}
   if(!stores[k]){cur=null;document.body.classList.add('home');$('home').hidden=false;$('shop').hidden=true;$('brandImg').src='img/logo-miyamoto.png';$('brandImg').alt='Miyamoto';return}
   if(k!==cur){cur=k;if(!q)filt={t:'all'}}
