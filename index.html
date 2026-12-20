@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Miyamoto tienda</title>
-<meta name="claude:search" content="Catálogo de compra de Miyamoto, tienda de ropa vintage y segunda mano. Portada sobre fondo gris claro: banner de campaña que avanza solo y, debajo, todo el catálogo con pestañas de categoría (Todo, Exterior, Superior, Inferior, Calzado, Accesorios, Ofertas), filtro de talla, orden y grilla de fotos cuadradas con botón para cargar más. Cada prenda abre su ficha con fotos, medidas y pasos para escribir por Instagram. Estética minimalista de tienda de moda, blanca y negra.">
+<meta name="claude:search" content="Catálogo de compra de Miyamoto, tienda de ropa vintage y segunda mano. Portada sobre fondo gris claro: banner de campaña que avanza solo y, debajo, todo el catálogo con pestañas de categoría (Todo, Polerones, Chaquetas, Poleras, Pantalones, Calzado y accesorios, Ofertas), filtro de talla, orden y grilla de fotos cuadradas con botón para cargar más. Cada prenda abre su ficha con fotos, medidas y pasos para escribir por Instagram. Estética minimalista de tienda de moda, blanca y negra.">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noai,noimageai">
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -303,9 +303,10 @@ footer p{margin:0}
 /* datos: hoja WEB de la planilla STOCK MIYAMOTO. Si SHEET_CSV queda vacío, se usa data.csv (copia guardada en el repo). */
 const SHEET_CSV='';
 const M=[],C=[];
-const CAT={'Polera':'Poleras','Camisa':'Camisas','Camiseta fútbol':'Camisetas de fútbol','Pantalón':'Pantalones','Jeans':'Jeans','Short':'Shorts','Chaqueta':'Chaquetas','Parka':'Outdoor','Softshell':'Outdoor','Cortavientos':'Outdoor','Impermeable':'Outdoor','Chaleco':'Polerones','Polar':'Polar','Hoodie':'Polerones','Polerón':'Polerones','Crewneck':'Polerones','Sweater':'Polerones','Zapatillas':'Zapatillas','Zapatos':'Zapatos','Botas':'Botas','Jockey':'Jockeys','Gorro':'Gorros','Bandana':'Bandanas','Bufanda':'Bufandas','Bolso':'Bolsos','Cinturón':'Cinturones','Banano':'Bananos'};
+const P='Polerones',J='Chaquetas',T='Poleras',B='Pantalones',A='Calzado y accesorios';
+const CAT={'Polera':T,'Camisa':T,'Camiseta fútbol':T,'Pantalón':B,'Jeans':B,'Short':B,'Falda':B,'Chaqueta':J,'Parka':J,'Softshell':J,'Cortavientos':J,'Impermeable':J,'Polar':J,'Chaleco':P,'Hoodie':P,'Polerón':P,'Crewneck':P,'Sweater':P};
 /* prendas que en la planilla tienen una categoría que no calza con su sección en la web */
-const CAT_ID={M100:'Outdoor',M102:'Outdoor',M114:'Outdoor',M150:'Polar',C1:'Chaquetas'};
+const CAT_ID={M114:J,M150:J,C1:J};
 /* fotos por ID (o C+número para prendas de Canasto sin ID) */
 const FOTOS={
   C1:['img/c/chaleco-1.webp','img/c/chaleco-2.webp','img/c/chaleco-3.webp'],
@@ -326,7 +327,7 @@ function loadRows(rows){
   for(const r of rows){
     const g=k=>clean(r[ix(k)]);const tienda=g('Tienda');if(!tienda||!g('Prenda'))continue;
     const n=g('Nº'),id=g('ID')||'C'+n,precio=+String(r[ix('Precio')]||'').replace(/\D/g,'')||0;
-    const p={id,num:n,name:(tienda=='Canasto'&&n?n+'. ':'')+g('Prenda'),cat:CAT_ID[id]||CAT[g('Categoría')]||g('Categoría')||'Otros',brand:g('Marca'),talla:g('Talla'),medidas:g('Medidas'),estado:g('Condición'),precio,fotos:FOTOS[id]||FOTOS['C'+n],drop:g('Drop')};
+    const p={id,num:n,name:(tienda=='Canasto'&&n?n+'. ':'')+g('Prenda'),cat:CAT_ID[id]||CAT[g('Categoría')]||A,brand:g('Marca'),talla:g('Talla'),medidas:g('Medidas'),estado:g('Condición'),precio,fotos:FOTOS[id]||FOTOS['C'+n],drop:g('Drop')};
     (tienda=='Canasto'?C:M).push(p);
   }
 }
@@ -340,15 +341,9 @@ const stores={
   miyamoto:{logo:'img/logo-miyamoto.png',name:'Miyamoto',ig:'miyamotostg',items:M},
   canasto:{logo:'img/logo-canasto.png',name:'Canasto',ig:'canastostg',items:C}
 };
-const GROUPS=['Exterior','Superior','Inferior','Calzado','Accesorios'];
-const GMAP={
-  Exterior:['Polerones','Chaquetas','Outdoor','Polar'],
-  Superior:['Poleras','Camisas','Camisetas de fútbol'],
-  Inferior:['Pantalones','Jeans','Shorts','Faldas'],
-  Calzado:['Calzado','Zapatillas','Zapatos','Botas','Chalas'],
-  Accesorios:['Jockeys','Gorros','Bufandas','Bolsos','Mochilas','Bandanas','Cinturones','Bananos']
-};
-const grp=c=>Object.keys(GMAP).find(g=>GMAP[g].includes(c))||'Accesorios';
+/* un solo nivel de categorías: una nueva solo vale la pena con unas 5 prendas o más */
+const GROUPS=[P,J,T,B,A];
+const grp=c=>c;
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clp=n=>'$'+n.toLocaleString('es-CL')+' CLP';
@@ -361,14 +356,8 @@ let cur='miyamoto',filt={t:'all'},q='',list=[],dTab='miyamoto',shown=12,talla=''
 function drawList(){
   const it=stores.miyamoto.items;
   let h='<a class="dall" href="#miyamoto" data-s="miyamoto" data-f="all">Ver todo</a>';
-  for(const g of GROUPS){
-    const cats=[...new Set(it.filter(p=>grp(p.cat)===g).map(p=>p.cat))].sort((a,b)=>GMAP[g].indexOf(a)-GMAP[g].indexOf(b));
-    if(!cats.length)continue;
-    h+=`<div class="dacc"><button aria-expanded="false">${esc(g)}</button><div class="dsub" hidden>
-      <a href="#miyamoto" data-s="miyamoto" data-f="g" data-v="${esc(g)}">Ver todo ${esc(g.toLowerCase())}</a>
-      ${cats.map(c=>`<a href="#miyamoto" data-s="miyamoto" data-f="c" data-v="${esc(c)}">${esc(c)}</a>`).join('')}</div></div>`;
-  }
-  h+=`<div class="dacc"><button aria-expanded="false">Ofertas</button><div class="dsub" hidden><a href="#canasto" data-s="canasto" data-f="all">Canasto</a></div></div><a class="dall" href="#nosotros" data-page="1">Nosotros</a><a class="dall" href="#info" data-page="1">Información</a>`;
+  for(const g of GROUPS)if(it.some(p=>p.cat===g))h+=`<a class="dall" href="#miyamoto" data-s="miyamoto" data-f="g" data-v="${esc(g)}">${esc(g)}</a>`;
+  h+=`<a class="dall" href="#canasto" data-s="canasto" data-f="all">Ofertas</a><div class="dsec"></div><a class="dall" href="#nosotros" data-page="1">Nosotros</a><a class="dall" href="#info" data-page="1">Información</a>`;
   $('dlist').innerHTML=h;
 }
 function openD(){drawList();$('drawer').classList.add('open');$('dOv').classList.add('open');$('drawer').setAttribute('aria-hidden','false');$('menuBtn').setAttribute('aria-expanded','true');document.body.style.overflow='hidden';$('dClose').focus()}
